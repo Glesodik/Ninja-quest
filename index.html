@@ -1,102 +1,29 @@
 <!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#111827">
-  <title>Ninja Path — Quest Flow</title>
-  <script type="module">
-    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
-
-    mermaid.initialize({
-      startOnLoad: false,
-      theme: 'base',
-      securityLevel: 'strict',
-      flowchart: { htmlLabels: true, curve: 'basis', nodeSpacing: 36, rankSpacing: 48 },
-      themeVariables: {
-        background: '#111827',
-        primaryColor: '#243449',
-        primaryTextColor: '#f3f4f6',
-        primaryBorderColor: '#8ba6c5',
-        lineColor: '#a8b7c9',
-        secondaryColor: '#263b32',
-        tertiaryColor: '#3b3046',
-        edgeLabelBackground: '#1f2937',
-        fontFamily: 'Inter, ui-sans-serif, system-ui, sans-serif'
-      }
-    });
-
-    const status = document.querySelector('#status');
-    const target = document.querySelector('#diagram');
-    try {
-      const response = await fetch('./ninja-quest-graph.mmd');
-      if (!response.ok) throw new Error('Could not load ninja-quest-graph.mmd');
-      const source = await response.text();
-      const { svg } = await mermaid.render('ninjaQuestFlow', source);
-      target.innerHTML = svg;
-      status.textContent = 'Quest flow';
-    } catch (error) {
-      status.textContent = 'Diagram could not be loaded';
-      target.innerHTML = '<p class="error">Make sure <strong>index.html</strong> and <strong>ninja-quest-graph.mmd</strong> are both in the repository root.</p>';
-      console.error(error);
-    }
-
-    let zoom = 1;
-    const viewport = document.querySelector('#viewport');
-    const applyZoom = () => {
-      const svg = target.querySelector('svg');
-      if (svg) {
-        svg.style.width = `${zoom * 100}%`;
-        svg.style.maxWidth = 'none';
-      }
-      document.querySelector('#zoomLevel').textContent = `${Math.round(zoom * 100)}%`;
-    };
-    document.querySelector('#zoomIn').addEventListener('click', () => { zoom = Math.min(zoom + 0.15, 2.5); applyZoom(); });
-    document.querySelector('#zoomOut').addEventListener('click', () => { zoom = Math.max(zoom - 0.15, 0.4); applyZoom(); });
-    document.querySelector('#zoomReset').addEventListener('click', () => { zoom = 1; applyZoom(); viewport.scrollTo({ left: 0, top: 0, behavior: 'smooth' }); });
-  </script>
-  <style>
-    :root { color-scheme: dark; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
-    * { box-sizing: border-box; }
-    body { margin: 0; background: #0b1120; color: #edf2f7; }
-    .page { max-width: 1440px; margin: 0 auto; padding: 52px 28px 32px; }
-    .eyebrow { color: #9fb4ca; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; font-weight: 700; }
-    h1 { margin: 12px 0 8px; font-size: clamp(32px, 5vw, 54px); line-height: 1.05; letter-spacing: -.04em; }
-    .subtitle { color: #b6c2d1; max-width: 760px; line-height: 1.65; font-size: 16px; margin: 0; }
-    .rule { height: 1px; background: #263449; margin: 30px 0 22px; }
-    .bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
-    .bar h2 { font-size: 15px; margin: 0; font-weight: 650; }
-    .controls { display: flex; align-items: center; gap: 8px; }
-    button { color: #e8eef6; background: #1b293b; border: 1px solid #3a4b61; border-radius: 8px; padding: 8px 12px; cursor: pointer; font: inherit; }
-    button:hover { background: #26384e; }
-    #zoomLevel { min-width: 48px; text-align: center; color: #aebed0; font-size: 12px; }
-    #viewport { overflow: auto; border: 1px solid #34445a; border-radius: 14px; background: #111827; min-height: 360px; max-height: 78vh; padding: 22px; }
-    #diagram { min-width: 100%; }
-    #diagram svg { display: block; height: auto; width: 100%; max-width: none; }
-    .error { color: #ffb4a9; line-height: 1.6; }
-    footer { color: #7f91a7; font-size: 12px; margin-top: 18px; }
-    @media (max-width: 640px) { .page { padding: 32px 14px 22px; } .bar { align-items: flex-start; flex-direction: column; } #viewport { padding: 12px; max-height: 72vh; } }
-  </style>
-</head>
-<body>
-  <main class="page">
-    <div class="eyebrow">Quest design · Portfolio</div>
-    <h1>Ninja Path</h1>
-    <p class="subtitle">Quest flow — a visual overview of the player’s dialogue choices, branching paths, and quest outcomes.</p>
-    <div class="rule"></div>
-    <div class="bar">
-      <h2 id="status">Loading quest flow…</h2>
-      <div class="controls" aria-label="Diagram zoom controls">
-        <button id="zoomOut" type="button" aria-label="Zoom out">−</button>
-        <span id="zoomLevel">100%</span>
-        <button id="zoomIn" type="button" aria-label="Zoom in">+</button>
-        <button id="zoomReset" type="button">Reset</button>
-      </div>
-    </div>
-    <section id="viewport" aria-label="Scrollable quest flow diagram">
-      <div id="diagram"></div>
-    </section>
-    <footer>Use the zoom controls or scroll within the diagram to explore the quest structure.</footer>
-  </main>
-</body>
-</html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0b1120"><title>Ninja Path — Quest Design Case Study</title>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+mermaid.initialize({startOnLoad:false,theme:'base',securityLevel:'strict',flowchart:{htmlLabels:true,curve:'basis',nodeSpacing:36,rankSpacing:48},themeVariables:{background:'#111827',primaryColor:'#243449',primaryTextColor:'#f3f4f6',primaryBorderColor:'#8ba6c5',lineColor:'#a8b7c9',secondaryColor:'#263b32',tertiaryColor:'#3b3046',edgeLabelBackground:'#1f2937',fontFamily:'Inter,ui-sans-serif,system-ui,sans-serif'}});
+const target=document.querySelector('#diagram'), status=document.querySelector('#status');
+try{const r=await fetch('./ninja-quest-graph.mmd');if(!r.ok)throw Error('Diagram source not found');const source=await r.text();const {svg}=await mermaid.render('ninjaQuestFlow',source);target.innerHTML=svg;status.textContent='Quest flow diagram';}catch(e){status.textContent='Diagram could not be loaded';target.innerHTML='<p class="error">Please check that index.html and ninja-quest-graph.mmd are both in the repository root.</p>';}
+let zoom=1;const viewport=document.querySelector('#viewport');function applyZoom(){const svg=target.querySelector('svg');if(svg){svg.style.width=`${zoom*100}%`;svg.style.maxWidth='none';}document.querySelector('#zoomLevel').textContent=`${Math.round(zoom*100)}%`;}
+document.querySelector('#zoomOut').addEventListener('click',()=>{zoom=Math.max(.4,zoom-.15);applyZoom();});document.querySelector('#zoomIn').addEventListener('click',()=>{zoom=Math.min(2.5,zoom+.15);applyZoom();});document.querySelector('#zoomReset').addEventListener('click',()=>{zoom=1;applyZoom();viewport.scrollTo({left:0,top:0,behavior:'smooth'});});
+</script>
+<style>
+:root{color-scheme:dark;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#0b1120;color:#edf2f7}a{color:inherit}.page{max-width:1440px;margin:0 auto;padding:54px 28px 42px}.eyebrow{color:#9fb4ca;font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:700}h1{margin:12px 0 10px;font-size:clamp(38px,6vw,64px);line-height:1.02;letter-spacing:-.045em}h2{font-size:22px;letter-spacing:-.02em;margin:0}h3{font-size:15px;margin:0}.lead{color:#bdc9d7;max-width:780px;line-height:1.7;font-size:17px;margin:0}.hero{padding:12px 0 28px}.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}.button{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border-radius:9px;padding:11px 17px;font-weight:650;font-size:14px;border:1px solid #52657d;background:#1c2b3f}.button.primary{background:#e6edf5;color:#111827;border-color:#e6edf5}.button:hover{filter:brightness(1.1)}.meta{display:flex;flex-wrap:wrap;gap:9px;margin-top:26px}.tag{border:1px solid #34445a;color:#b9c7d7;border-radius:99px;padding:6px 10px;font-size:12px}.section{border-top:1px solid #263449;padding:30px 0 34px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:16px}.section-note{color:#8fa1b6;font-size:13px;line-height:1.5;max-width:560px}.panel{border:1px solid #34445a;border-radius:14px;background:#111827;overflow:hidden}#viewport{overflow:auto;max-height:78vh;padding:22px;min-height:360px}#diagram{min-width:100%}#diagram svg{display:block;width:100%;height:auto;max-width:none}.controls{display:flex;align-items:center;gap:7px}button{color:#e8eef6;background:#1b293b;border:1px solid #3a4b61;border-radius:8px;padding:7px 11px;cursor:pointer;font:inherit}button:hover{background:#26384e}#zoomLevel{min-width:45px;text-align:center;color:#aebed0;font-size:12px}.table-wrap{overflow:auto}table{width:100%;min-width:1120px;border-collapse:collapse;font-size:13px;line-height:1.55}th{position:sticky;top:0;background:#1b293b;color:#dbe6f2;text-align:left;font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:14px 13px;border-bottom:1px solid #41536a}td{vertical-align:top;padding:14px 13px;border-bottom:1px solid #29394d;color:#c6d1de}tbody tr:hover{background:#172438}td:first-child{color:#f0f4f8;font-weight:650;min-width:190px}td:nth-child(2){min-width:190px}td:nth-child(3){min-width:155px;color:#b9c9d9;font-family:ui-monospace,monospace;font-size:12px}td:nth-child(4){min-width:230px}td:nth-child(5){min-width:210px}.pattern{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}.pattern-card{border:1px solid #34445a;border-radius:12px;padding:16px;background:#111827}.pattern-card strong{display:block;margin-bottom:7px;font-size:14px}.pattern-card p{margin:0;color:#aebdce;font-size:13px;line-height:1.55}.footnote{color:#8294aa;font-size:12px;line-height:1.6;margin-top:15px}footer{border-top:1px solid #263449;padding-top:20px;color:#7f91a7;font-size:12px}.error{color:#ffb4a9}@media(max-width:700px){.page{padding:34px 15px 28px}.section-head{align-items:flex-start;flex-direction:column}.pattern{grid-template-columns:1fr}#viewport{padding:12px;max-height:70vh}}
+</style></head>
+<body><main class="page">
+<header class="hero"><div class="eyebrow">Quest design · Portfolio case study</div><h1>Ninja Path</h1><p class="lead">A branching quest prototype exploring player choice, state changes, and gameplay consequences. This case study brings together the playable experience, quest structure, and a choice-and-consequence breakdown.</p><div class="actions"><a class="button primary" href="https://glesodik.itch.io/ninja-path" target="_blank" rel="noopener">Play the game ↗</a><a class="button" href="#quest-flow">Explore quest flow ↓</a><a class="button" href="#choice-matrix">View choice matrix ↓</a></div><div class="meta"><span class="tag">Branching narrative</span><span class="tag">Quest logic</span><span class="tag">Player choice</span><span class="tag">Gameplay consequences</span></div></header>
+<section class="section" id="quest-flow"><div class="section-head"><div><div class="eyebrow">01 · Structure</div><h2>Quest Flow</h2></div><div class="section-note">A visual overview of dialogue choices, branching paths, conditions, and quest outcomes. Scroll and zoom to inspect the structure.</div></div><div class="panel"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 16px;border-bottom:1px solid #34445a"><h3 id="status">Loading quest flow…</h3><div class="controls"><button id="zoomOut" aria-label="Zoom out">−</button><span id="zoomLevel">100%</span><button id="zoomIn" aria-label="Zoom in">+</button><button id="zoomReset">Reset</button></div></div><div id="viewport"><div id="diagram"></div></div></div><p class="footnote">The diagram is rendered from the accompanying Mermaid source file.</p></section>
+<section class="section" id="choice-matrix"><div class="section-head"><div><div class="eyebrow">02 · Decision design</div><h2>Choice &amp; Consequence Matrix</h2></div><div class="section-note">A breakdown of the player’s key decisions and how each one affects game state, gameplay progression, and narrative meaning.</div></div><div class="panel table-wrap"><table><thead><tr><th>Player choice</th><th>Immediate outcome</th><th>Game state change</th><th>Gameplay consequence</th><th>Narrative consequence</th></tr></thead><tbody><tr><td>Tell the Guardian the truth about the mission</td><td>The Guardian exposes the Ninja and throws them out of the Castle.</td><td>No state change is shown; the cheese is not consumed.</td><td>The Ninja returns to the Courtyard and can continue the quest.</td><td>The player experiences the risk of being honest with an enemy.</td></tr>
+<tr><td>Give cheese to the Guardian</td><td>The Guardian reveals the location of the Treasure Room and lets the Ninja enter.</td><td>$hasCheese = false</td><td>The Rat and Pencil routes become unavailable; the player can access the Secret Room.</td><td>The Guardian’s love of cheese becomes an unexpected way to gain access.</td></tr>
+<tr><td>Open the chest</td><td>The Ninja finds an additional Plate of Knowledge.</td><td>$platesFound += 1</td><td>The player gains one of the Plates needed to defeat the Emperor; the Plate carries over.</td><td>A successful infiltration produces a tangible contribution to the larger mission.</td></tr>
+<tr><td>Leave the Secret Room without opening the chest</td><td>The Ninja finishes this part of the quest without taking the Plate.</td><td>No Plate is added.</td><td>The player permanently loses access to the chest after leaving the room.</td><td>The player sacrifices a potential reward by choosing not to investigate.</td></tr>
+<tr><td>Feed the Rat</td><td>The Rat accepts the cheese and becomes an ally.</td><td>$ratFed = true; $hasCheese = false</td><td>When the Ninja encounters a Guardian tile, the Rat distracts the enemy and allows the Ninja to sneak past. The effect lasts until the next level.</td><td>A seemingly small act of kindness creates an unexpected alliance.</td></tr>
+<tr><td>Eat the cheese and follow the pencil message</td><td>The Ninja finds the message about the Secret Chapel and discovers a pencil.</td><td>$hasPencil = true; $hasCheese = false</td><td>The Guardian and Rat cheese-dependent routes become unavailable; the Chapel route becomes possible.</td><td>The player discovers a mysterious message apparently intended for them.</td></tr>
+<tr><td>Agree to pray</td><td>The Ninja accepts the message and is directed to find the Chapel.</td><td>$prayer = true</td><td>The Chapel becomes accessible from the Courtyard.</td><td>The player chooses to follow the mysterious instructions.</td></tr>
+<tr><td>Refuse to pray</td><td>The Ninja rejects the religious aspect of the quest.</td><td>$prayer = false</td><td>The Chapel route becomes unavailable; the player can still interact with the wall and choose what to draw.</td><td>The player chooses their own wishes over the message’s instructions.</td></tr>
+<tr><td>Pray in the Secret Chapel</td><td>The Ninja receives a blessing and feels compelled to write the original message on the wall.</td><td>$prayed = true; $actionPoints += 1</td><td>The player gains one additional Action Point; the blessing can only be received once.</td><td>The message is revealed to be part of a temporal loop: the Ninja creates the clue that led them there.</td></tr>
+<tr><td>Try to pray again</td><td>Nothing happens; the Chapel confirms that its blessing has already been granted.</td><td>No additional reward; $actionPoints remains unchanged.</td><td>The player cannot gain another Action Point from the Chapel.</td><td>Reinforces the one-time nature of the blessing.</td></tr></tbody></table></div>
+<div class="eyebrow" style="margin-top:25px">Core design pattern</div><div class="pattern"><div class="pattern-card"><strong>Guardian path · Progression reward</strong><p>Spend the cheese to gain access to the Treasure Room and obtain an additional Plate of Knowledge.</p></div><div class="pattern-card"><strong>Rat path · Tactical reward</strong><p>Feed the Rat and gain an ally who can distract a Guardian, helping the Ninja avoid a fight.</p></div><div class="pattern-card"><strong>Secret Chapel path · Utility reward</strong><p>Follow the pencil clue and Chapel route to receive an additional Action Point.</p></div></div>
+<p class="footnote">The cheese is a limited resource that unlocks one of three mutually exclusive paths. Each path offers a different type of gameplay advantage rather than a variation of the same reward. This matrix documents the choices and consequences represented in the current prototype.</p></section>
+<footer>Ninja Path · Quest Design Case Study</footer></main></body></html>
