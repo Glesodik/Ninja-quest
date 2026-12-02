@@ -1,0 +1,89 @@
+flowchart TD
+  Zero_point["Zero point"]
+  Talk_to_a_Wall["Talk to a Wall"]
+  Later["Later"]
+  Feed_the_Guardian["Feed the Guardian"]
+  Give_cheese_to_Guard["Give cheese to Guard"]
+  Say_truth["Say truth"]
+  Secret_Room["Secret Room"]
+  Courtyard["Courtyard"]
+  Find_Pencil["Find Pencil"]
+  Feed_the_Rat["Feed the Rat"]
+  Chest["Chest"]
+  Play_forward["Play forward"]
+  Give_cheese_to_the_rat["Give cheese to the rat"]
+  Smell_cheese["Smell cheese"]
+  Pencil_has_been_found["Pencil has been found"]
+  Pray["Pray"]
+  Chapel_tile["Chapel tile"]
+  Pray_failed["Pray failed"]
+  GameInit["GameInit"]
+  Rat_fed["Rat fed"]
+  Other_Guardians_tile["Other Guardians tile"]
+  Prayer["Prayer"]
+  NotPrayer["NotPrayer"]
+  Wall_tile["Wall tile"]
+  Talk_to_a_Wall_2["Talk to a Wall 2"]
+  Game_background["Game background"]
+  Guardian_Tile["Guardian Tile"]
+  Rat_tile["Rat tile"]
+  Quest_complete["Quest complete"]
+  Status_HUD["Status HUD"]
+  Zero_point -->|"Game background"| Game_background
+  Zero_point -->|"- Um... hello?"| Talk_to_a_Wall
+  Zero_point -->|"- Well, Wall, see you later."| Play_forward
+  Talk_to_a_Wall -->|"- Yes, I do. I need to find the Plates of Knowledge and defeat the Emperor!"| Later
+  Talk_to_a_Wall -->|"- Well, Wall, see you later."| Play_forward
+  Later -->|"- I hate rats. Tell me about the Guardians."| Guardian_Tile
+  Later -->|"- I prefer animals to people. Tell me about the rats."| Rat_tile
+  Later -->|"- An old lady gave me this cheese for lunch, so it’s mine. I’ll eat it. Why should I find a pencil?"| Find_Pencil
+  Later -->|"- No, this is too much for me. I’m not here to have weird conversations with walls."| Play_forward
+  Feed_the_Guardian -->|"- No, I’m not. I have some cheese for you—to prove that I’m not a criminal!"| Give_cheese_to_Guard
+  Feed_the_Guardian -->|"- Yes. I’m here to steal a Plate of Knowledge and defeat the Emperor."| Say_truth
+  Feed_the_Guardian -->|"- Close the dialogue and face the Guardian as an enemy."| Play_forward
+  Give_cheese_to_Guard -->|"- Bon appétit. I’ll definitely check out the room myself."| Secret_Room
+  Say_truth -->|"- But I’m—"| Courtyard
+  Secret_Room -->|"- Open the chest."| Chest
+  Secret_Room -->|"- Leave without taking the Plate and finish the quest."| Quest_complete
+  Courtyard -->|"Talk to a Wall"| Talk_to_a_Wall_2
+  Find_Pencil -->|"- Talking to animals is much easier than talking to walls. I’ll go back to the Rat."| Feed_the_Rat
+  Find_Pencil -->|"- Talking to people is much easier than talking to walls. I’ll go back to the Guardian."| Feed_the_Guardian
+  Find_Pencil -->|"- It looks as though I wrote this message. But when? I’m going to eat the cheese and find out the truth."| Pencil_has_been_found
+  Feed_the_Rat -->|"- I’m an intruder from a village near the Castle. Would you like some cheese?"| Give_cheese_to_the_rat
+  Feed_the_Rat -->|"- What is that noise? I don’t understand the Rat’s language."| Smell_cheese
+  Feed_the_Rat -->|"- Hey, little mouse. I’m sorry, but I don’t have any cheese for you."| Play_forward
+  Feed_the_Rat -->|"- What is that noise? I don’t understand the Rat’s language."| Play_forward
+  Chest -->|"- Take the extra Plate of Knowledge and finish the quest."| Quest_complete
+  Play_forward -->|"- Approach the Guardian."| Other_Guardians_tile
+  Play_forward -->|"- Enter the Secret Chapel."| Chapel_tile
+  Play_forward -->|"- Return to the talking Wall."| Talk_to_a_Wall_2
+  Play_forward -->|"- Approach the marked wall."| Wall_tile
+  Play_forward -->|"- Examine the wall."| Wall_tile
+  Give_cheese_to_the_rat -->|"- Will I get a reward?"| Rat_fed
+  Smell_cheese -->|"- Give the cheese to the Rat."| Give_cheese_to_the_rat
+  Smell_cheese -->|"- There’s that noise again! I’m leaving!"| Play_forward
+  Pencil_has_been_found -->|"- Oh, that sounds reasonable. I’m in."| Prayer
+  Pencil_has_been_found -->|"- I can talk to walls, but I don’t feel comfortable with the religious aspect."| NotPrayer
+  Pray -->|"- Write the message and finish the quest."| Quest_complete
+  Chapel_tile -->|"- Pray."| Pray
+  Chapel_tile -->|"- Try to pray again."| Pray_failed
+  Chapel_tile -->|"- Leave."| Play_forward
+  Pray_failed -->|"- Return to the quest ending."| Quest_complete
+  Rat_fed -->|"- I’ll be waiting for the Rat!"| Play_forward
+  Other_Guardians_tile -->|"- Sneak past and finish the quest."| Quest_complete
+  Other_Guardians_tile -->|"- Face the Guardian and finish the quest."| Quest_complete
+  Prayer -->|"- Okay, then."| Play_forward
+  NotPrayer -->|"- Can’t promise. Goodbye."| Play_forward
+  Wall_tile -->|"- Finish the quest."| Quest_complete
+  Wall_tile -->|"Quest complete"| Quest_complete
+  Talk_to_a_Wall_2 -->|"- Oh, it’s you again. I just want to find the Plates of Knowledge and defeat the Emperor!"| Later
+  Game_background -->|"Start the quest"| Zero_point
+  Guardian_Tile -->|"- In that case, I’ll choose the Rat."| Feed_the_Rat
+  Guardian_Tile -->|"- I know what you mean! I have some cheese for this Guardian."| Feed_the_Guardian
+  Guardian_Tile -->|"- I’ve changed my mind. I’ll eat the cheese myself. What’s the story with the pencil?"| Find_Pencil
+  Rat_tile -->|"- I know. That’s why I’ll choose the Rat."| Feed_the_Rat
+  Rat_tile -->|"- What about the Guardians?"| Feed_the_Guardian
+  Rat_tile -->|"- I’ve changed my mind. I’ll eat the cheese myself. What’s the story with the pencil?"| Find_Pencil
+  Quest_complete -->|"Zero point"| Zero_point
+  classDef start fill:#dff4e4,stroke:#297a3a,stroke-width:3px;
+  class Zero_point start;
