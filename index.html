@@ -8,9 +8,95 @@ try{const r=await fetch('./ninja-quest-graph.mmd');if(!r.ok)throw Error('Diagram
 let zoom=1;const viewport=document.querySelector('#viewport');function applyZoom(){const svg=target.querySelector('svg');if(svg){svg.style.width=`${zoom*100}%`;svg.style.maxWidth='none';}document.querySelector('#zoomLevel').textContent=`${Math.round(zoom*100)}%`;}
 document.querySelector('#zoomOut').addEventListener('click',()=>{zoom=Math.max(.4,zoom-.15);applyZoom();});document.querySelector('#zoomIn').addEventListener('click',()=>{zoom=Math.min(2.5,zoom+.15);applyZoom();});document.querySelector('#zoomReset').addEventListener('click',()=>{zoom=1;applyZoom();viewport.scrollTo({left:0,top:0,behavior:'smooth'});});
 </script>
+
 <style>
-:root{color-scheme:dark;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#0b1120;color:#edf2f7}a{color:inherit}.page{max-width:1440px;margin:0 auto;padding:54px 28px 42px}.eyebrow{color:#9fb4ca;font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:700}h1{margin:12px 0 10px;font-size:clamp(38px,6vw,64px);line-height:1.02;letter-spacing:-.045em}h2{font-size:22px;letter-spacing:-.02em;margin:0}h3{font-size:15px;margin:0}.lead{color:#bdc9d7;max-width:780px;line-height:1.7;font-size:17px;margin:0}.hero{padding:12px 0 28px}.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}.button{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border-radius:9px;padding:11px 17px;font-weight:650;font-size:14px;border:1px solid #52657d;background:#1c2b3f}.button.primary{background:#e6edf5;color:#111827;border-color:#e6edf5}.button:hover{filter:brightness(1.1)}.meta{display:flex;flex-wrap:wrap;gap:9px;margin-top:26px}.tag{border:1px solid #34445a;color:#b9c7d7;border-radius:99px;padding:6px 10px;font-size:12px}.section{border-top:1px solid #263449;padding:30px 0 34px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:16px}.section-note{color:#8fa1b6;font-size:13px;line-height:1.5;max-width:560px}.panel{border:1px solid #34445a;border-radius:14px;background:#111827;overflow:hidden}#viewport{overflow:auto;max-height:78vh;padding:22px;min-height:360px}#diagram{min-width:100%}#diagram svg{display:block;width:100%;height:auto;max-width:none}.controls{display:flex;align-items:center;gap:7px}button{color:#e8eef6;background:#1b293b;border:1px solid #3a4b61;border-radius:8px;padding:7px 11px;cursor:pointer;font:inherit}button:hover{background:#26384e}#zoomLevel{min-width:45px;text-align:center;color:#aebed0;font-size:12px}.table-wrap{overflow:auto}table{width:100%;min-width:1120px;border-collapse:collapse;font-size:13px;line-height:1.55}th{position:sticky;top:0;background:#1b293b;color:#dbe6f2;text-align:left;font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:14px 13px;border-bottom:1px solid #41536a}td{vertical-align:top;padding:14px 13px;border-bottom:1px solid #29394d;color:#c6d1de}tbody tr:hover{background:#172438}td:first-child{color:#f0f4f8;font-weight:650;min-width:190px}td:nth-child(2){min-width:190px}td:nth-child(3){min-width:155px;color:#b9c9d9;font-family:ui-monospace,monospace;font-size:12px}td:nth-child(4){min-width:230px}td:nth-child(5){min-width:210px}.pattern{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}.pattern-card{border:1px solid #34445a;border-radius:12px;padding:16px;background:#111827}.pattern-card strong{display:block;margin-bottom:7px;font-size:14px}.pattern-card p{margin:0;color:#aebdce;font-size:13px;line-height:1.55}.footnote{color:#8294aa;font-size:12px;line-height:1.6;margin-top:15px}footer{border-top:1px solid #263449;padding-top:20px;color:#7f91a7;font-size:12px}.error{color:#ffb4a9}@media(max-width:700px){.page{padding:34px 15px 28px}.section-head{align-items:flex-start;flex-direction:column}.pattern{grid-template-columns:1fr}#viewport{padding:12px;max-height:70vh}}
-</style></head>
+:root{
+  color-scheme:dark;
+  --night:#09091b;
+  --cream:#eee5d4;
+  --muted:#c3b8a8;
+  --gold:#c9a85d;
+  --orange:#ff8b28;
+  --line:rgba(201,168,93,.38);
+  font-family:Georgia,"Times New Roman",serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;color:var(--cream);line-height:1.65;
+  background:
+    linear-gradient(90deg,rgba(8,8,25,.62),rgba(8,8,25,.94) 18%,rgba(8,8,25,.95) 82%,rgba(8,8,25,.62)),
+    linear-gradient(180deg,rgba(8,8,25,.72),rgba(8,8,25,.94)),
+    url('./ninja-castle-bg.png') center center / cover fixed,
+    var(--night);
+}
+a{color:var(--orange)}
+.page{max-width:1240px;margin:0 auto;padding:54px 34px 42px}
+.eyebrow{color:var(--gold);font-size:12px;letter-spacing:.19em;text-transform:uppercase;font-weight:700}
+h1{margin:12px 0 14px;font-size:clamp(46px,7vw,78px);line-height:.98;letter-spacing:-.035em;color:#f3e8d4;text-shadow:0 3px 24px #000}
+h2{font-size:25px;letter-spacing:-.015em;margin:0;color:#f0e5d3}
+h3{font-size:16px;margin:0;color:#e8d9bd}
+.lead{color:#e0d6c7;max-width:790px;line-height:1.75;font-size:19px;margin:0}
+.hero{
+  position:relative;padding:36px 42px 32px;margin:0 0 34px;
+  background:linear-gradient(135deg,rgba(13,13,35,.91),rgba(13,13,35,.78));
+  border:1px solid var(--line);border-radius:3px;box-shadow:0 18px 55px rgba(0,0,0,.34)
+}
+.hero:before,.hero:after{content:"";position:absolute;left:18px;right:18px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.hero:before{top:12px}.hero:after{bottom:12px}
+.actions{display:flex;flex-wrap:wrap;gap:13px;margin-top:26px}
+.button{
+  display:inline-flex;align-items:center;justify-content:center;text-decoration:none;
+  border-radius:2px;padding:11px 18px;font-weight:700;font-size:15px;
+  border:1px solid var(--gold);background:rgba(18,17,38,.88);color:var(--gold);
+  transition:background .18s ease,color .18s ease,transform .18s ease
+}
+.button.primary{background:var(--orange);color:#171020;border-color:var(--orange)}
+.button:hover{background:#e7c778;color:#171020;transform:translateY(-1px)}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:25px}
+.tag{border:1px solid rgba(201,168,93,.52);color:#e0c47d;border-radius:99px;padding:6px 13px;font-size:13px;background:rgba(10,10,28,.55)}
+.section{border-top:1px solid var(--line);padding:32px 0 36px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:18px;margin-bottom:18px}
+.section-note{color:var(--muted);font-size:14px;line-height:1.6;max-width:560px}
+.panel{border:1px solid #34445a;border-radius:14px;background:#111827;overflow:hidden}
+#viewport{overflow:auto;max-height:78vh;padding:22px;min-height:360px}
+#diagram{min-width:100%}
+#diagram svg{display:block;width:100%;height:auto;max-width:none}
+.controls{display:flex;align-items:center;gap:7px}
+button{color:#e8eef6;background:#1b293b;border:1px solid #3a4b61;border-radius:8px;padding:7px 11px;cursor:pointer;font:inherit}
+button:hover{background:#26384e}
+#zoomLevel{min-width:45px;text-align:center;color:#aebed0;font-size:12px}
+.table-wrap{overflow:auto}
+table{width:100%;min-width:1120px;border-collapse:collapse;font-size:13px;line-height:1.55}
+th{position:sticky;top:0;background:#1b293b;color:#dbe6f2;text-align:left;font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:14px 13px;border-bottom:1px solid #41536a}
+td{vertical-align:top;padding:14px 13px;border-bottom:1px solid #29394d;color:#c6d1de}
+tbody tr:hover{background:#172438}
+td:first-child{color:#f0f4f8;font-weight:650;min-width:190px}
+td:nth-child(2){min-width:190px}
+td:nth-child(3){min-width:155px;color:#b9c9d9;font-family:ui-monospace,monospace;font-size:12px}
+td:nth-child(4){min-width:230px}
+td:nth-child(5){min-width:210px}
+.pattern{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+.pattern-card{
+  border:1px solid var(--line);border-radius:3px;padding:20px 19px;
+  background:linear-gradient(145deg,rgba(20,18,43,.96),rgba(12,12,31,.96));
+  box-shadow:0 9px 28px rgba(0,0,0,.2)
+}
+.pattern-card strong{display:block;margin-bottom:9px;font-size:16px;color:var(--gold)}
+.pattern-card p{margin:0;color:#d1c6b6;font-size:14px;line-height:1.65}
+.footnote{color:#b1a796;font-size:13px;line-height:1.65;margin-top:16px}
+footer{border-top:1px solid var(--line);padding-top:22px;color:#b3a58e;font-size:13px;letter-spacing:.04em}
+.error{color:#ffb4a9}
+@media(max-width:700px){
+  .page{padding:26px 15px 28px}
+  .hero{padding:30px 20px}
+  .section-head{align-items:flex-start;flex-direction:column}
+  .pattern{grid-template-columns:1fr}
+  #viewport{padding:12px;max-height:70vh}
+  .lead{font-size:17px}
+}
+</style>
+</head>
 <body><main class="page">
 <header class="hero"><div class="eyebrow">Quest design · Portfolio case study</div><h1>Ninja Path</h1><p class="lead">A branching quest prototype exploring player choice, state changes, and gameplay consequences. This case study brings together the playable experience, quest structure, and a choice-and-consequence breakdown.</p><div class="actions"><a class="button primary" href="https://glesodik.itch.io/ninja-path" target="_blank" rel="noopener">Play the game ↗</a><a class="button" href="#quest-flow">Explore quest flow ↓</a><a class="button" href="#choice-matrix">View choice matrix ↓</a></div><div class="meta"><span class="tag">Branching narrative</span><span class="tag">Quest logic</span><span class="tag">Player choice</span><span class="tag">Gameplay consequences</span></div></header>
 <section class="section" id="quest-flow"><div class="section-head"><div><div class="eyebrow">01 · Structure</div><h2>Quest Flow</h2></div><div class="section-note">A visual overview of dialogue choices, branching paths, conditions, and quest outcomes. Scroll and zoom to inspect the structure.</div></div><div class="panel"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 16px;border-bottom:1px solid #34445a"><h3 id="status">Loading quest flow…</h3><div class="controls"><button id="zoomOut" aria-label="Zoom out">−</button><span id="zoomLevel">100%</span><button id="zoomIn" aria-label="Zoom in">+</button><button id="zoomReset">Reset</button></div></div><div id="viewport"><div id="diagram"></div></div></div><p class="footnote">The diagram is rendered from the accompanying Mermaid source file.</p></section>
@@ -24,6 +110,6 @@ document.querySelector('#zoomOut').addEventListener('click',()=>{zoom=Math.max(.
 <tr><td>Refuse to pray</td><td>The Ninja rejects the religious aspect of the quest.</td><td>$prayer = false</td><td>The Chapel route becomes unavailable; the player can still interact with the wall and choose what to draw.</td><td>The player chooses their own wishes over the message’s instructions.</td></tr>
 <tr><td>Pray in the Secret Chapel</td><td>The Ninja receives a blessing and feels compelled to write the original message on the wall.</td><td>$prayed = true; $actionPoints += 1</td><td>The player gains one additional Action Point; the blessing can only be received once.</td><td>The message is revealed to be part of a temporal loop: the Ninja creates the clue that led them there.</td></tr>
 <tr><td>Try to pray again</td><td>Nothing happens; the Chapel confirms that its blessing has already been granted.</td><td>No additional reward; $actionPoints remains unchanged.</td><td>The player cannot gain another Action Point from the Chapel.</td><td>Reinforces the one-time nature of the blessing.</td></tr></tbody></table></div>
-<div class="eyebrow" style="margin-top:25px">Core design pattern</div><div class="pattern"><div class="pattern-card"><strong>Guardian path · Progression reward</strong><p>Spend the cheese to gain access to the Treasure Room and obtain an additional Plate of Knowledge.</p></div><div class="pattern-card"><strong>Rat path · Tactical reward</strong><p>Feed the Rat and gain an ally who can distract a Guardian, helping the Ninja avoid a fight.</p></div><div class="pattern-card"><strong>Secret Chapel path · Utility reward</strong><p>Follow the pencil clue and Chapel route to receive an additional Action Point.</p></div></div>
+<div class="eyebrow" style="margin-top:28px">03 · Core design pattern</div><div class="pattern"><div class="pattern-card"><strong>Guardian path · Progression reward</strong><p>Spend the cheese to gain access to the Treasure Room and obtain an additional Plate of Knowledge.</p></div><div class="pattern-card"><strong>Rat path · Tactical reward</strong><p>Feed the Rat and gain an ally who can distract a Guardian, helping the Ninja avoid a fight.</p></div><div class="pattern-card"><strong>Secret Chapel path · Utility reward</strong><p>Follow the pencil clue and Chapel route to receive an additional Action Point.</p></div></div>
 <p class="footnote">The cheese is a limited resource that unlocks one of three mutually exclusive paths. Each path offers a different type of gameplay advantage rather than a variation of the same reward. This matrix documents the choices and consequences represented in the current prototype.</p></section>
-<footer>Ninja Path · Quest Design Case Study</footer></main></body></html>
+<footer><span class="eyebrow">Ninja Path</span> &nbsp;·&nbsp; Quest Design Case Study</footer></main></body></html>
